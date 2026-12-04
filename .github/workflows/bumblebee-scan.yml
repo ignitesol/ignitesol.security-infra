@@ -35,7 +35,7 @@ on:
           the tag this workflow file ships in; override if you pin `uses:`
           to something else and want scripts to match exactly.
         type: string
-        default: "v1.1.1"
+        default: "v1.2.0"
     secrets:
       SECINFRA_SES_ROLE_ARN:
         required: false
