@@ -7,6 +7,9 @@ name: Self-Test
 on:
   push:
     branches: [main]
+    # Release tags too: fails loudly if a tag is cut without bumping the
+    # workflows' secinfra_ref default to it (tests/test_release_ref.py).
+    tags: ["v*.*.*"]
   pull_request:
 
 jobs:
@@ -47,6 +50,7 @@ jobs:
         env:
           # Turn "scanner missing / registry unreachable" skips into failures.
           REQUIRE_SCANNERS: "1"
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
   dry-run:
     name: Dry-run all report scripts

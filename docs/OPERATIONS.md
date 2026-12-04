@@ -268,7 +268,9 @@ a scanner that fails to load its config or rules can no longer report a false
    the fixed `gitleaks.toml` from `secinfra_ref`, whose default is this release's
    own tag. The release commit **must bump that default** to the new tag before it
    is tagged. Leaving it at `v1.1.1` makes every consumer's Scan fail at the guard
-   step (the file does not exist there) and run the broken TOML.
+   step (the file does not exist there) and run the broken TOML. Self-Test runs on
+   `v*.*.*` tag pushes and fails if the tag does not match that default
+   (`tests/test_release_ref.py`).
 4. Tag the release, then advance `v1` (§1 step 5).
 
 **Rollback:** re-point `v1` at the previous release
